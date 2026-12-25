@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ellie Truong portfolio</title>
+<meta name="claude:search" content="Minimalist personal portfolio of Ellie Truong, a student working in machine learning, data science and software engineering. One white page with a name, five cute folders (work, projects, about, say hi, hobbies) that open on click to a small animated drawing and short text, and a small 3D jelly bunny called Nodi that talks when visitors poke, spin, recolor and dress it up. Pastel stickers and Korean-style charm beads can be dragged onto it. A resume button beside it opens the resume. Also: resume website, developer portfolio.">
+<meta name="description" content="Ellie Truong: machine learning, data science and software engineering.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a2150;--soft:#6a6485;--jelly:#9ccdff}
+/* a slightly deeper shade of the chosen pastel, for underlines and folder backs */
+body{--deep:color-mix(in srgb,var(--jelly) 86%,#4a3f7a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif}
+main{position:relative;max-width:640px;margin:auto;padding:40px 20px 96px}
+h1,h2,h3,p{margin:0}
+h1{font-size:40px;line-height:1.1}h2{font-size:22px;margin-bottom:20px}h3{font-size:17px}
+header{text-align:center;display:grid;justify-items:center;gap:16px}
+section{margin-top:40px}
+.folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:40px}
+.folders button{display:grid;justify-items:center;gap:6px;font-weight:700;font-size:16px;white-space:nowrap}
+.folders svg{width:100%;max-width:68px}
+.folders .back{fill:var(--deep)}.folders .front{fill:color-mix(in srgb,var(--jelly) 62%,#fff)}
+.folders .front{transform-origin:50px 80px;transition:transform .15s}
+.folders button:hover .front{transform:scaleY(.94)}.folders [aria-expanded=true] .front{transform:scaleY(.8)}
+@media(max-width:480px){.folders{gap:4px}.folders button{font-size:14px}}
+/* hobby picture spots */
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.pics figure{margin:0}.pics figure:first-child{grid-column:1/-1}
+.pics figcaption{margin-top:8px;font-weight:700;text-align:center}
+.spot{aspect-ratio:4/3;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--jelly) 24%,#fff)}
+.pics figure:first-child .spot{aspect-ratio:2/1}
+.spot img{width:100%;height:100%;object-fit:cover;display:block}
+.spot .scene{width:72%;max-width:240px;height:auto;margin:0}
+.steam{animation:steam 2.8s ease-in-out infinite}.steam.s2{animation-delay:.7s}
+.press{transform-origin:50% 50%;animation:press 1.6s infinite}.press.p2{animation-delay:.8s}
+.led{animation:led 1.6s steps(1) infinite}.led.l2{animation-delay:.8s}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}50%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+@keyframes press{0%,60%,100%{transform:none}30%{transform:scale(.7)}}
+@keyframes led{50%{opacity:.25}}
+/* one small looping scene per folder; it restarts each time the folder opens */
+.scene{display:block;width:200px;height:125px;margin:0 auto 28px;overflow:visible}
+.scene *{transform-box:fill-box}
+.scene .a{fill:var(--deep)}.scene .b{fill:color-mix(in srgb,var(--jelly) 70%,#fff)}.scene .c{fill:color-mix(in srgb,var(--jelly) 35%,#fff)}.scene .i{fill:var(--ink)}.scene .w{fill:#fff}
+.type{transform-origin:0 50%;animation:type 5s infinite}
+.type:nth-of-type(2){animation-name:type2}.type:nth-of-type(3){animation-name:type3}
+.blink{animation:blink 1s steps(1) infinite}
+.drop{animation:drop 5s infinite}.drop.d2{animation-name:drop2}.drop.d3{animation-name:drop3}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.swing{transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite}
+.dots circle{animation:hop 1s ease-in-out infinite}.dots circle:nth-child(2){animation-delay:.15s}.dots circle:nth-child(3){animation-delay:.3s}
+.dots{opacity:0;animation:dots 4s infinite}.hi{transform-origin:50% 60%;animation:hi 4s infinite}
+.ear{transform-origin:50% 100%;animation:ear 3.4s infinite}
+.wave{animation:wave 3s ease-in-out infinite}
+@keyframes type{0%{transform:scaleX(0)}16%,94%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes type2{0%,18%{transform:scaleX(0)}36%,94%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes type3{0%,38%{transform:scaleX(0)}54%,94%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}10%{transform:none;opacity:1}13%{transform:translateY(-4px)}16%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes drop2{0%,18%{transform:translateY(-40px);opacity:0}28%{transform:none;opacity:1}31%{transform:translateY(-4px)}34%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes drop3{0%,36%{transform:translateY(-40px);opacity:0}46%{transform:none;opacity:1}49%{transform:translateY(-4px)}52%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes swing{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
+@keyframes hop{50%{transform:translateY(-6px)}}
+@keyframes dots{0%,36%{opacity:1}40%,100%{opacity:0}}
+@keyframes hi{0%,38%{transform:scale(0)}46%{transform:scale(1.2)}52%{transform:rotate(-8deg)}60%{transform:rotate(8deg)}68%,94%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes ear{0%,80%,90%,100%{transform:none}85%,95%{transform:rotate(-22deg)}}
+@keyframes wave{50%{transform:translateX(-10px)}}
+@media(prefers-reduced-motion:reduce){.folders *{transition:none!important}.scene *,#resume svg,dialog[open]{animation:none!important}}
+a{color:inherit;font-weight:700;text-decoration:underline 3px var(--deep);text-underline-offset:5px}
+a:hover{text-decoration-thickness:5px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#say{background:color-mix(in srgb,var(--jelly) 35%,#fff);border-radius:16px;padding:6px 16px;font-weight:700;font-size:16px;position:relative;margin-bottom:-8px}
+#say::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;margin-left:-6px;background:inherit;clip-path:polygon(0 50%,100% 50%,50% 100%)}
+.home{position:relative;width:100%;max-width:430px;display:grid;justify-items:center}
+#resume{position:absolute;right:0;bottom:4px;display:grid;justify-items:center;gap:4px;font-weight:700;font-size:15px}
+#resume svg{width:48px;animation:bob 2.6s ease-in-out infinite;transition:rotate .2s,scale .2s;rotate:6deg}
+#resume:hover svg{rotate:-6deg;scale:1.12}
+#resume .p1{fill:#fff;stroke:var(--deep);stroke-width:3}.p2{fill:var(--deep)}.p3{stroke:var(--jelly);stroke-width:4;stroke-linecap:round}
+@media(max-width:480px){#play .dot{width:34px}#play .txt{padding:0 6px}}
+/* stickers and beads: scattered beside Nodi on wide screens, a small tray on narrow ones */
+#charms{display:grid;grid-template-columns:repeat(8,40px);justify-content:center;margin-bottom:12px}
+.charm{width:40px;height:40px;touch-action:none;cursor:grab;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.charm svg{display:block;width:100%;height:100%;pointer-events:none;rotate:var(--r);transition:rotate .2s,scale .2s}
+.charm:hover svg{rotate:0deg;scale:1.15}
+.charm.held{z-index:20;cursor:grabbing}.charm.held svg{scale:1.2}
+.charm.home{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}.charm.on{visibility:hidden}
+@media(min-width:900px){#charms{display:block;margin:0;height:0}.charm{position:absolute;width:48px;height:48px;margin:-24px;left:calc(50% + var(--x)*min(100vw,1300px));top:var(--y)}}
+dialog{border:0;padding:0;border-radius:20px;color:var(--ink);background:#fff;width:min(820px,94vw);max-width:none;height:92vh;max-height:none;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease-out}
+dialog::backdrop{background:#2a2150;opacity:.4}
+#shut{align-self:flex-end;min-height:44px;padding:0 20px;font-weight:700}
+.sheet{overflow:auto;flex:1;overscroll-behavior:contain}.sheet img{display:block;width:100%;cursor:zoom-in}.sheet .big{width:max(170%,900px);max-width:none;cursor:zoom-out}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.heart{position:absolute;pointer-events:none;width:18px;fill:var(--deep);z-index:9}
+.scene,.spot{cursor:pointer}
+#stage{position:relative;width:280px;height:280px;touch-action:pan-y;cursor:grab}
+#stage canvas,#stage svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+.ready svg{display:none}
+.play{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:12px}
+.dot{width:44px;height:44px;display:grid;place-items:center}
+.dot::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--f)}
+.dot[aria-pressed=true]::before{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.play .txt{min-height:44px;padding:0 12px;color:var(--soft);font-size:15px}.play .txt:hover{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px}
+.item{margin-bottom:24px}.item:last-child{margin:0}
+.item div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.item ul{margin:8px 0 0;padding-left:20px}.item li{margin-top:4px}.item li::marker{color:var(--deep)}#p-work .item{margin-bottom:36px}
+.item span,.soft{color:var(--soft)}.item span{font-size:15px}
+section>p+p{margin-top:12px}
+.skills{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px 20px;margin-top:32px}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills p+h3{margin-top:14px}}
+</style></head><body><main>
+<header>
+<p id="say" role="status">poke me or decorate me!</p>
+<div class="home">
+<button id="stage" aria-label="Poke Nodi the jelly bunny"><svg viewBox="0 0 240 260" aria-hidden="true"><path d="M66 108C48 62 50 14 74 12s30 40 32 74q14-3 28 0c2-34 10-76 32-74s24 52 8 96c24 22 40 62 40 96 0 28-24 36-94 36s-94-8-94-36c0-34 16-74 40-96Z" fill="#58aefb"/><g fill="#2a2150"><circle cx="90" cy="138" r="9"/><circle cx="150" cy="138" r="9"/></g><path d="M110 144q5 8 10 0q5 8 10 0" stroke="#2a2150" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
+<button id="resume" aria-haspopup="dialog"><svg viewBox="0 0 60 74" aria-hidden="true"><path class="p1" d="M8 3h30l17 17v45q0 6-6 6H8q-6 0-6-6V9q0-6 6-6Z"/><path class="p2" d="M38 3v11q0 6 6 6h11Z"/><path class="p3" d="M14 32h30M14 44h30M14 56h18"/></svg>Resume</button>
+</div>
+<div class="play" id="play" role="group" aria-label="Style Nodi"></div>
+<div id="charms" role="group" aria-label="Stickers and beads. Drag one onto Nodi, or press it to stick it on"></div>
+<h1>Ellie Truong</h1>
+</header>
+<div class="folders" id="folders"></div>
+<section id="p-work" aria-label="Work" hidden></section>
+<section id="p-projects" aria-label="Projects" hidden></section>
+<section id="p-about" aria-label="About" hidden>
+<p>Hiiii!! I’m Khanh Truong, but you can call me Ellie. I’m so happy you’re here!</p>
+<p>I’m studying Data Science &amp; AI and Statistics at Florida International University, and right now I’m on exchange at the University of Georgia. I’ll be graduating in December 2027 (yayy!!). I’m also the Industry Relations Lead for our Women in Computer Science club.</p>
+<p>Thank you so much for visiting my page. Feel free to look around, and come say hi!</p>
+<div class="skills">
+<h3>Languages</h3><p>Python, C++, JavaScript, SQL, Bash/Shell</p>
+<h3>LLMs and ML</h3><p>PyTorch, scikit-learn, Hugging Face Transformers, LoRA, 4-bit quantization, embeddings, OpenAI API</p>
+<h3>Backend and systems</h3><p>FastAPI, REST APIs, Docker, Linux/Unix, Git, data pipelines, distributed systems, fault tolerance</p>
+</div></section>
+<section id="p-say-hi" aria-label="Say hi" hidden><p>I’m looking for a Summer 2027 internship in software engineering, data science or machine learning.</p>
+<p><a href="mailto:truongphanankhanh@gmail.com">truongphanankhanh@gmail.com</a></p>
+<p class="links"><a href="https://github.com/ankhanhcute">GitHub</a><a href="http://www.linkedin.com/in/khanhtruong2610">LinkedIn</a></p></section>
+<section id="p-hobbies" aria-label="Hobbies" hidden><div class="pics" id="pics"></div></section>
+</main>
+<dialog id="paper" aria-label="Ellie Truong’s resume"><button id="shut">Close</button><div class="sheet"><img id="cv" alt="Resume of Ellie Truong. Its work, projects, education and skills are also listed in this page’s folders."></div></dialog>
+<script>
+{ // edit these lists to update the site
+const $=i=>document.getElementById(i);
+const work=[
+['NBC Lab, FIU','Research Assistant','2026 to now','Fine-tuning Mistral-7B and Qwen2.5-7B to pull research variables out of scientific papers.',['Trained five model versions with LoRA and 4-bit quantization.','Built an evaluation tool that scores precision and recall for each field, to show where each model fails.','Built a four-stage matching pipeline that located 84% of 30,489 annotations across 1,778 PDFs.','Generated 9,841 training and 1,174 held-out examples, split by paper to prevent data leakage.']],
+['Gershman Lab, Harvard','Machine Learning Engineer Intern','Summer 2026','Built a neural network that classifies behavior in microscopy images, with an F1 score of 0.952.',['Reached 95.1% recall.','Built a Python and PyTorch pipeline for 150+ microscopy datasets, automating image preparation, behavioral scoring and model evaluation.','Traced wrong predictions back to imaging artifacts and inconsistent labels, making evaluation more reliable.']],
+['SOLID Lab, FIU','Machine Learning Researcher','2025 to 2026','Helped make distributed learning 20% more robust to unreliable or malicious devices.',['Contributed to a filtering system that uses reliability scores for each participant.','Simulated device failures and adversarial attacks to find weak spots in the system.','Co-authored research proposing a blockchain-based federated learning framework for secure smart-parking access.']],
+['TC Shipping','Machine Learning Intern','Summer 2024','Forecast equipment problems 3–7 days earlier, with 18% fewer false alerts.',['Developed forecasting workflows that helped teams plan maintenance before problems got worse.','Built Python pipelines to analyze 100K+ equipment sensor and maintenance records.']]];
+const projects=[
+['Bubble Star','https://github.com/ankhanhcute/bubble-star-usb-pet','Embedded software','A USB pixel pet that reacts when you add or remove files.'],
+['ABCD Publications Mining','https://github.com/ankhanhcute/abcd-pubs-mining','Data science','Search 90,153 scientific variables by meaning, not just keywords.'],
+['Prenergyze','https://github.com/Bomoga/Prenergyze','ML and backend','A team app that forecasts electricity demand 72 hours ahead. I built the FastAPI backend.'],
+['Stentor CNN','https://github.com/ankhanhcute/stentor-cnn','Machine learning','Detects when Stentor, a single-celled organism, contracts in microscopy recordings, replacing manual annotation.']];
+$('p-work').innerHTML=work.map(w=>`<div class="item"><div><h3>${w[0]}</h3><span>${w[2]}</span></div><span>${w[1]}</span><p>${w[3]}</p><ul>${w[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('p-projects').innerHTML=projects.map(p=>`<div class="item"><div><h3><a href="${p[1]}">${p[0]}</a></h3><span>${p[2]}</span></div><p>${p[3]}</p></div>`).join('');
+
+const flavors={soda:'#9ccdff',lemon:'#ffe58a',melon:'#a5e6c3',grape:'#cbb5ff',cherry:'#ffb0c6'};
+const outfits=[['nothing','folded','happy'],['bow','folded','happy'],['headphones','folded','sleepy'],['glasses','floppy','focused'],['cap','floppy','happy']];
+const look={flavor:'soda'},n=window.nodi={look,flavors,redraw(){},poke(){}};let fit=0;
+try{const s=JSON.parse(localStorage.getItem('nodi')||'{}');if(flavors[s.flavor])look.flavor=s.flavor;fit=Math.max(0,outfits.findIndex(o=>o[0]==s.wearing))}catch(e){}
+$('play').innerHTML=Object.keys(flavors).map(f=>`<button class="dot" data-f="${f}" style="--f:${flavors[f]}" aria-label="${f[0].toUpperCase()+f.slice(1)} flavor"></button>`).join('')+'<button class="txt" id="dress">Dress up</button><button class="txt" id="peel" hidden>Peel off</button>';
+const show=()=>{[look.wearing,look.ears,look.mood]=outfits[fit];document.documentElement.style.setProperty('--jelly',flavors[look.flavor]);
+document.querySelectorAll('.dot').forEach(d=>d.setAttribute('aria-pressed',d.dataset.f==look.flavor));try{localStorage.setItem('nodi',JSON.stringify(look))}catch(e){}n.redraw()};
+$('play').onclick=e=>{const b=e.target.closest('button');if(!b||b.id=='peel')return;if(b.id=='dress')fit=(fit+1)%outfits.length;else look.flavor=b.dataset.f;show();n.poke();say(b.id=='dress'?'how do I look?':look.flavor+' flavor!')};
+// Nodi talks, and hearts pop out of whatever you tap
+const say=t=>{$('say').textContent=t;if(!calm.matches)$('say').animate([{transform:'scale(.8)'},{transform:'scale(1.06)'},{transform:'none'}],260)};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const hearts=(x,y)=>{if(!calm.matches)for(let i=0;i<6;i++){const d=document.createElement('div');d.className='heart';d.innerHTML='<svg viewBox="0 0 20 18"><path d="M10 17C3 12 1 9 1 5.500 1 1 7 0 10 4c3-4 9-3 9 1.500C19 9 17 12 10 17Z"/></svg>';
+d.style.left=x+scrollX-9+'px';d.style.top=y+scrollY-9+'px';document.body.append(d);
+d.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${(i-2.5)*20}px,${-50-Math.random()*50}px) rotate(${(i-2.5)*12}deg)`,opacity:0}],{duration:800+Math.random()*400,easing:'ease-out'}).onfinish=()=>d.remove()}};
+const pokes=['boing!','that tickles!','hehe','forward pass complete!','again, again!'];let pk=0;
+const tapped=()=>{const b=$('stage').getBoundingClientRect();say(pokes[pk++%pokes.length]);hearts(b.left+b.width/2,b.top+70)};
+$('stage').addEventListener('tap',tapped); // sent by nodi.js for a tap, not a drag
+$('stage').onclick=e=>{if(!e.detail){n.poke();tapped()}else if(!$('stage').classList.contains('ready'))tapped()};
+document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('.scene,.spot'))hearts(e.clientX,e.clientY)});
+
+// ---------- stickers and beads (drawn for this page, 48 x 48) ----------
+const shine=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4.500" ry="2.600" transform="rotate(-35 ${x} ${y})" fill="#fff" opacity=".85"/>`;
+const cut=(d,f)=>`<path d="${d}" fill="${f}" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="${f}" stroke="#2a2150" stroke-opacity=".14" stroke-width="1.200"/>`;
+const face=(x,y)=>`<g fill="#2a2150"><circle cx="${x-5}" cy="${y}" r="1.600"/><circle cx="${x+5}" cy="${y}" r="1.600"/></g><path d="M${x-2.5} ${y+2}q2.500 2.500 5 0" fill="none" stroke="#2a2150" stroke-width="1.500" stroke-linecap="round"/>`;
+const glyph={E:'M29 16H19v16h10M19 24h8',L:'M19 16v16h10',I:'M24 16v16M20 16h8M20 32h8'};
+const bead=(l,c)=>`<rect x="7" y="8" width="34" height="34" rx="9" fill="#2a2150" opacity=".16"/><rect x="7" y="6" width="34" height="34" rx="9" fill="${c}"/><rect x="11" y="10" width="26" height="26" rx="6" fill="#fffdf8"/><path d="${glyph[l]}" transform="translate(0 -1)" fill="none" stroke="#5a4f8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const petals=(c,n,r)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283-1.571;return `<circle cx="${(24+10*Math.cos(a)).toFixed(1)}" cy="${(24+10*Math.sin(a)).toFixed(1)}" r="${r}" fill="${c}"/>`}).join('');
+const charms=[ // name, drawing, x and y when scattered, tilt
+['Heart bead',cut('M24 41C9 31 5 24 5 16.500 5 7 18 4 24 13 30 4 43 7 43 16.500 43 24 39 31 24 41Z','#ffa9c3')+shine(14,15),-.29,60,-12],
+['Star bead',cut('M24 5l5.500 12 13 1.500-9.500 9 2.500 13L24 34l-11.500 6.500 2.500-13-9.500-9 13-1.500Z','#ffe07d')+face(24,23),.3,50,10],
+['Flower bead',petals('#fff',5,10.5)+petals('#cbb5ff',5,8.5)+'<circle cx="24" cy="24" r="7" fill="#ffe07d"/>'+shine(21,12),-.41,120,0],
+['Ribbon',cut('M24 21C14 8 5 10 5 20s9 12 19 5c10 7 19 5 19-5S34 8 24 21Z','#ffb6cd')+'<path d="M21 26l-7 15M27 26l7 15" stroke="#ffb6cd" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="22" r="5" fill="#ff93b3"/>',.42,130,8],
+['Cherries','<path d="M15 32Q17 16 31 8 31 22 33 30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M15 32Q17 16 31 8 31 22 33 30" fill="none" stroke="#8ccba4" stroke-width="3" stroke-linecap="round"/><g fill="#ff8fa6" stroke="#fff" stroke-width="3"><circle cx="14" cy="34" r="9"/><circle cx="34" cy="33" r="9"/></g>'+shine(11,31)+shine(31,30),-.3,210,0],
+['Butterfly bead',cut('M24 22C19 6 4 7 6 18c1 7 8 8 13 7-9 2-9 15 0 14 4-1 5-7 5-10 0 3 1 9 5 10 9 1 9-12 0-14 5 1 12 0 13-7C44 7 29 6 24 22Z','#a9d5ff')+'<path d="M24 19v16" stroke="#5a4f8a" stroke-width="3" stroke-linecap="round"/>'+shine(13,15),.31,175,-10],
+['Tulip','<path d="M24 24v18M24 40q-9 0-10-9M24 40q9 0 10-9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M24 24v18M24 40q-9 0-10-9M24 40q9 0 10-9" fill="none" stroke="#9fdcb8" stroke-width="4" stroke-linecap="round"/>'+cut('M13 8l6 5 5-7 5 7 6-5v11q0 9-11 9t-11-9Z','#ffb0c6'),-.42,290,10],
+['Cloud',cut('M14 37q-9 0-9-8.500T14 20q2-10 11-10 9 0 11 9 8 1 8 9t-8 9Z','#dcecff')+face(24,27),.43,255,-6],
+['Pearl','<circle cx="24" cy="26" r="15" fill="#2a2150" opacity=".12"/><circle cx="24" cy="24" r="15" fill="#fff4ee"/><path d="M12 31a15 15 0 0 0 26-2 17 17 0 0 1-26 2Z" fill="#ffd3df"/><path d="M36 15a15 15 0 0 1 2 13q-1-8-2-13Z" fill="#cfe3ff"/>'+shine(18,17),-.31,370,0],
+['Matcha',cut('M9 19h30q0 21-11 21h-8Q9 40 9 19Z','#fff3e6')+'<ellipse cx="24" cy="19" rx="15" ry="5" fill="#b5d99a"/><path d="M24 22q-5-3-3-5 2-1 3 1 1-2 3-1 2 2-3 5Z" fill="#fff"/>'+face(24,29),.3,300,8],
+['Capybara',cut('M12 15q-1-6 5-5h15q5-1 4 5 5 4 5 14 0 11-17 11T7 29q0-10 5-14Z','#d2a67f')+'<rect x="16" y="24" width="16" height="11" rx="5.500" fill="#b58862"/><g fill="#2a2150"><circle cx="15" cy="21" r="1.800"/><circle cx="33" cy="21" r="1.800"/><circle cx="21" cy="28" r="1.200"/><circle cx="27" cy="28" r="1.200"/></g><g fill="#ffb0c6"><circle cx="11" cy="27" r="2.500"/><circle cx="37" cy="27" r="2.500"/></g>',.42,385,-8],
+['Letter E bead',bead('E','#ffb0c6'),-.43,400,-8],['Letter L bead',bead('L','#ffe07d'),-.38,430,6],['Letter L bead',bead('L','#a5e6c3'),-.33,455,-5],['Letter I bead',bead('I','#a9d5ff'),.33,440,7],['Letter E bead',bead('E','#cbb5ff'),.385,460,-7]];
+const art=i=>`<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 48 48">${charms[i][1]}</svg>`;
+$('charms').innerHTML=charms.map((c,i)=>`<button class="charm" data-i="${i}" aria-label="${c[0]}" title="${c[0]}" style="--x:${c[2]};--y:${c[3]}px;--r:${c[4]}deg">${art(i)}</button>`).join('');
+const els=[...document.querySelectorAll('.charm')];let stuck={},held=null,wow=0;
+try{stuck=JSON.parse(localStorage.getItem('nodi-stickers')||'{}')}catch(e){}
+const praise=['so pretty!','ooh, shiny!','I love it!','more, more!'];
+const keep=()=>{$('peel').hidden=!Object.keys(stuck).length;try{localStorage.setItem('nodi-stickers',JSON.stringify(stuck))}catch(e){}};
+const put=(i,spot)=>{stuck[i]=spot;const e=els[i];e.classList.remove('home');e.classList.add('on');e.style.transform='';keep();say(praise[wow++%praise.length]);
+const b=$('stage').getBoundingClientRect();hearts(b.left+b.width/2,b.top+70)};
+const goHome=i=>{const e=els[i];delete stuck[i];e.classList.remove('on','held');e.classList.add('home');e.style.transform='';keep()};
+const move=e=>{held.far+=Math.abs(e.clientX-held.px)+Math.abs(e.clientY-held.py);held.px=e.clientX;held.py=e.clientY;held.el.style.transform=`translate(${e.clientX-held.x}px,${e.clientY-held.y+scrollY-held.s}px)`};
+const grab=(i,e)=>{const el=els[i];delete stuck[i];keep();el.classList.remove('home','on');el.style.transform='';const b=el.getBoundingClientRect();
+held={i,el,id:e.pointerId,x:b.left+b.width/2,y:b.top+b.height/2,s:scrollY,px:e.clientX,py:e.clientY,far:0};el.classList.add('held');move(e)};
+$('charms').addEventListener('pointerdown',e=>{const b=e.target.closest('.charm');if(b&&!held){e.preventDefault();b.focus({preventScroll:true});grab(+b.dataset.i,e)}});
+addEventListener('pointermove',e=>{if(held&&e.pointerId==held.id)move(e)});
+const drop=(e,cancel)=>{if(!held||e.pointerId!=held.id)return;const h=held;held=null;h.el.classList.remove('held');
+if(cancel)return goHome(h.i);
+const spot=h.far<6&&!h.peeled?n.auto?.(h.i,art(h.i)):n.stick?.(h.i,art(h.i),e.clientX,e.clientY);
+if(spot)put(h.i,spot);else goHome(h.i)};
+addEventListener('pointerup',e=>drop(e));addEventListener('pointercancel',e=>drop(e,true));
+$('charms').addEventListener('click',e=>{const b=e.target.closest('.charm');if(b&&!e.detail){const i=+b.dataset.i,spot=n.auto?.(i,art(i));if(spot)put(i,spot);(els.find(x=>!stuck[x.dataset.i])||$('peel')).focus()}});
+n.peel=(i,e)=>{grab(i,e);held.peeled=true}; // nodi.js calls this when a sticker on the jelly is picked up
+n.restore=()=>{for(const i in stuck)if(charms[i]&&n.place(+i,art(i),stuck[i]))els[i].classList.add('on');else delete stuck[i];keep()};
+for(const t of ['touchstart','touchmove'])$('stage').addEventListener(t,e=>{if(held)e.preventDefault()},{passive:false});
+$('peel').onclick=()=>{for(const i in stuck){n.unstick(+i);goHome(i)}say('all clean!');$('dress').focus()};
+
+// resume: replace resume/resume.png to update it
+$('resume').onclick=()=>{const i=$('cv');i.onerror=()=>i.replaceWith('Resume coming soon!');if(!i.src)i.src='resume/resume.png';$('paper').showModal();say('hire Ellie!')};
+$('cv').onclick=e=>e.target.classList.toggle('big');
+$('shut').onclick=()=>$('paper').close();
+$('paper').onclick=e=>{if(e.target==$('paper'))$('paper').close()};
+show();
+
+// the little scene at the top of each folder
+const scenes={
+work:'<rect class="a" x="36" y="14" width="88" height="62" rx="7"/><rect class="w" x="42" y="20" width="76" height="50" rx="3"/><g class="b"><rect class="type" x="50" y="29" width="44" height="6" rx="3"/><rect class="type" x="50" y="41" width="58" height="6" rx="3"/><rect class="type" x="50" y="53" width="30" height="6" rx="3"/></g><rect class="i blink" x="86" y="51" width="3" height="10"/><path class="b" d="M24 78h112v3q0 7-7 7H31q-7 0-7-7Z"/>',
+projects:'<rect class="c" x="28" y="88" width="104" height="4" rx="2"/><rect class="a drop" x="45" y="56" width="32" height="32" rx="5"/><rect class="b drop d2" x="83" y="56" width="32" height="32" rx="5"/><rect class="a drop d3" x="64" y="22" width="32" height="32" rx="5"/>',
+about:'<ellipse class="c" cx="80" cy="90" rx="36" ry="5"/><g class="bob"><path class="b" d="M54 46v20q26 14 52 0V46Z"/><path class="a" d="M80 20 128 42 80 64 32 42Z"/><g class="swing"><path d="M118 47v22" stroke="#2a2150" stroke-width="2.500" stroke-linecap="round"/><rect class="i" x="114.500" y="67" width="7" height="12" rx="3"/></g></g>',
+'say-hi':'<path class="b" d="M46 12h68q14 0 14 14v30q0 14-14 14H72L54 86V70h-8q-14 0-14-14V26q0-14 14-14Z"/><g class="dots i"><circle cx="64" cy="42" r="5"/><circle cx="80" cy="42" r="5"/><circle cx="96" cy="42" r="5"/></g><text class="hi i" x="80" y="51" text-anchor="middle" font-size="28" font-weight="700" font-family="inherit">hi!</text>'};
+for(const k in scenes)$('p-'+k).insertAdjacentHTML('afterbegin',`<svg class="scene" viewBox="0 0 160 100" aria-hidden="true">${scenes[k]}</svg>`);
+
+// hobbies: put pictures in the photos folder, named like the first word here (baking.jpg, then baking-2.jpg...)
+const hobbies=[
+['capybara','Capybaras','<g class="bob"><rect class="ear" x="93" y="22" width="9" height="11" rx="4.500" fill="#9c7150"/><path d="M34 90V68q0-20 24-20h22q4-20 24-20h14q14 0 14 14v6q0 12-14 12h-6v30Z" fill="#c1946c"/><rect x="119" y="33" width="13" height="16" rx="6" fill="#9c7150"/><circle class="i" cx="106" cy="40" r="2.800"/><path d="M118 54h8" stroke="#2a2150" stroke-width="2" stroke-linecap="round"/></g><path class="b wave" d="M14 80q8-7 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0v12q0 6-6 6H20q-6 0-6-6Z"/>'],
+['baking','Baking','<path class="a" d="M50 58h60l-8 34q-1 4-5 4H63q-4 0-5-4Z"/><path d="M68 62l3 30M80 62v30M92 62l-3 30" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M46 60q-8-14 8-19 2-15 26-17 24 2 26 17 16 5 8 19Z" fill="#ffc2cf"/><g stroke-width="3.500" stroke-linecap="round"><path d="M64 44l4 4M94 50l5-3" stroke="#fff"/><path d="M80 50v-5M88 36l4 3" stroke="#2a2150"/></g><g class="bob"><circle cx="80" cy="18" r="7" fill="#f58ba3"/><path d="M81 12q2-6 8-7" fill="none" stroke="#2a2150" stroke-width="2" stroke-linecap="round"/></g>'],
+['matcha','Drinking matcha','<g fill="none" stroke="#2a2150" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"><path class="steam" d="M68 26q-5-6 0-11t0-11"/><path class="steam s2" d="M88 26q-5-6 0-11t0-11"/></g><path class="a" d="M38 42h84q0 44-32 48H70q-32-4-32-48Z"/><path class="b" d="M66 88h28v5q0 3-3 3H69q-3 0-3-3Z"/><ellipse cx="80" cy="42" rx="42" ry="10" fill="#fff"/><ellipse cx="80" cy="43" rx="36" ry="7" fill="#b5d99a"/><ellipse cx="72" cy="42" rx="10" ry="2" fill="#d9edc8"/>'],
+['games','Playing video games','<g class="bob"><path class="a" d="M48 28h64q24 0 28 32 2 24-12 24-8 0-18-16H50Q40 84 32 84q-14 0-12-24 4-32 28-32Z"/><path class="w press" d="M46 38h8v8h8v8h-8v8h-8v-8h-8v-8h8Z"/><circle class="press p2" cx="104" cy="56" r="5.500" fill="#fff"/><circle class="press" cx="116" cy="44" r="5.500" fill="#ffc2cf"/><rect class="b" x="72" y="40" width="16" height="5" rx="2.500"/></g>'],
+['hardware','Making cute hardware','<g class="i"><rect x="42" y="12" width="6" height="76" rx="2"/><rect x="58" y="12" width="6" height="76" rx="2"/><rect x="96" y="12" width="6" height="76" rx="2"/><rect x="112" y="12" width="6" height="76" rx="2"/></g><rect class="a" x="28" y="20" width="104" height="60" rx="8"/><rect class="i" x="50" y="30" width="46" height="40" rx="5"/><g class="blink"><rect x="62" y="42" width="5" height="7" rx="1" fill="#fff"/><rect x="79" y="42" width="5" height="7" rx="1" fill="#fff"/></g><path d="M67 57q6 5 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle class="led" cx="114" cy="38" r="5" fill="#ffe27a"/><circle class="led l2" cx="114" cy="58" r="5" fill="#ffc2cf"/>']];
+$('pics').innerHTML=hobbies.map(h=>`<figure id="pic-${h[0]}"><div class="spot"><svg class="scene" viewBox="0 0 160 100" aria-hidden="true">${h[2]}</svg></div><figcaption>${h[1]}</figcaption></figure>`).join('');
+const tryPic=(name,types,ok)=>{if(!types.length)return;const i=new Image();i.onload=()=>ok(i);i.onerror=()=>tryPic(name,types.slice(1),ok);i.src='photos/'+name+'.'+types[0]};
+const more=(h,k,after)=>tryPic(h[0]+(k>1?'-'+k:''),['jpg','jpeg','png'],i=>{i.alt=h[1]+(k>1?', photo '+k:'');let f=after;
+if(k>1){f=document.createElement('figure');f.innerHTML='<div class="spot"></div>';after.after(f)}
+f.querySelector('.spot').replaceChildren(i);more(h,k+1,f)});
+let asked=false;const loadPics=()=>{if(!asked){asked=true;hobbies.forEach(h=>more(h,1,$('pic-'+h[0])))}};
+
+// folders: one open at a time, and #work, #projects... open directly from a link
+const names=['Work','Projects','About','Say hi','Hobbies'],slug=t=>t.toLowerCase().replace(' ','-');
+$('folders').innerHTML=names.map(t=>`<button data-p="${slug(t)}" aria-controls="p-${slug(t)}" aria-expanded="false"><svg viewBox="0 0 100 84" aria-hidden="true"><path class="back" d="M6 16q0-6 6-6h24l9 9h43q6 0 6 6v49q0 6-6 6H12q-6 0-6-6Z"/><rect class="front" x="6" y="28" width="88" height="52" rx="6"/></svg>${t}</button>`).join('');
+const open=p=>document.querySelectorAll('#folders button').forEach(b=>{const on=b.dataset.p==p;b.setAttribute('aria-expanded',on);$('p-'+b.dataset.p).hidden=!on;if(on&&p=='hobbies')loadPics()});
+$('folders').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-expanded')=='true',p=on?'':b.dataset.p;open(p);try{history.replaceState(null,'','#'+p)}catch(x){}n.poke();if(p)say({work:'Ellie works hard!',projects:'Ellie made these!',about:'meet Ellie!','say-hi':'don’t be shy!',hobbies:'capybara time!'}[p]);if(p)$('p-'+p).scrollIntoView({block:'nearest'})};
+const route=()=>open(location.hash.slice(1));addEventListener('hashchange',route);route();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="nodi.js"></script>
+</body></html>

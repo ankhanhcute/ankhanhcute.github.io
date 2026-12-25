@@ -1,0 +1,3 @@
+add-here/*
+!add-here/README.txt
+.DS_Store
