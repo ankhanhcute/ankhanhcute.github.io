@@ -13,7 +13,7 @@ body{--deep:color-mix(in srgb,var(--jelly) 86%,#4a3f7a)}
 body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.6 "Nunito",system-ui,sans-serif}
 main{position:relative;max-width:640px;margin:auto;padding:40px 20px 96px}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.folders button,.pics figcaption,#say,#resume,#shut,.play .txt{font-family:"Fredoka","Nunito",system-ui,sans-serif}
+h1,h2,h3,.folders button,.pics figcaption,#say,#resume,#shut,#done,.row button,.row a,.flow,.play .txt{font-family:"Fredoka","Nunito",system-ui,sans-serif}
 h1,h2,h3{font-weight:600}
 h1{font-size:40px;line-height:1.1}h2{font-size:22px;margin-bottom:20px}h3{font-size:17px}
 header{text-align:center;display:grid;justify-items:center;gap:16px}
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 dialog{border:0;padding:0;border-radius:20px;color:var(--ink);background:#fff;width:min(820px,94vw);max-width:none;height:92vh;max-height:none;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease-out}
 dialog::backdrop{background:#2a2150;opacity:.4}
-#shut{align-self:flex-end;min-height:44px;padding:0 20px;font-weight:700}
+#shut,#done{align-self:flex-end;min-height:44px;padding:0 20px;font-weight:700}
 .sheet{overflow:auto;flex:1;overscroll-behavior:contain}.sheet img{display:block;width:100%;cursor:zoom-in}.sheet .big{width:max(170%,900px);max-width:none;cursor:zoom-out}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
 .heart{position:absolute;pointer-events:none;width:18px;fill:var(--deep);z-index:9}
@@ -114,11 +114,34 @@ dialog::backdrop{background:#2a2150;opacity:.4}
 .links{display:flex;flex-wrap:wrap;gap:12px 28px}
 .item{margin-bottom:24px}.item:last-child{margin:0}
 .item div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
-.item ul{margin:8px 0 0;padding-left:20px}.item li{margin-top:4px}.item li::marker{color:var(--deep)}#p-work .item{margin-bottom:36px}
+.item ul{margin:8px 0 0;padding-left:20px}.item li{margin-top:4px}.item li::marker{color:var(--deep)}
 .item span,.soft{color:var(--soft)}.item span{font-size:15px}
 section>p+p{margin-top:12px}
 .skills{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px 20px;margin-top:32px}
-@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills p+h3{margin-top:14px}}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills .chips{margin-top:6px}.skills ul+h3{margin-top:18px}}
+/* tech tags */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.chips li{margin:0!important;padding:3px 11px;border-radius:99px;background:color-mix(in srgb,var(--jelly) 32%,#fff);font-weight:700;font-size:13px;line-height:1.5}
+.skills .chips{margin:0}
+/* work: a timeline */
+#p-work .item{position:relative;padding:0 0 40px 30px;margin:0}#p-work .item:last-child{padding-bottom:0}
+#p-work .item::before{content:"";position:absolute;left:7px;top:14px;bottom:-14px;width:3px;background:color-mix(in srgb,var(--jelly) 55%,#fff)}#p-work .item:last-child::before{display:none}
+#p-work .item::after{content:"";position:absolute;left:0;top:5px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--deep)}
+/* projects: cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:20px;border-radius:20px;background:color-mix(in srgb,var(--jelly) 16%,#fff);transition:transform .2s}
+.card>svg{width:52px;height:52px;margin-bottom:8px;transition:rotate .2s,scale .2s}.card h3{font-size:19px;line-height:1.3}.card .soft{font-size:15px}.card p{margin-top:8px}
+.card .chips{margin-bottom:12px}.card .chips li{background:#fff}
+.card:hover{transform:translateY(-4px)}.card:hover>svg{rotate:-8deg;scale:1.12}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;font-size:15px}
+.row button{min-height:44px;font-weight:600}.row button::before{content:"";position:absolute;inset:0;border-radius:20px}.row button:hover,.card:hover button{text-decoration:underline 3px var(--deep);text-underline-offset:5px}
+.row a{position:relative;padding:10px 0;font-weight:500}
+#info{width:min(560px,94vw);height:auto;max-height:90vh}#more{padding:0 28px 32px}#more .pic{width:72px;height:72px}#more h2{font-size:28px;margin:0}#more h3{margin-top:20px}#more>ul:not(.chips){margin:4px 0 0;padding-left:20px}#more li::marker{color:var(--deep)}#more p.soft{margin-top:16px;font-size:15px}#more p:last-child{margin-top:20px}
+.flow{list-style:none;margin:10px 0 0;padding:0;display:grid;justify-items:center;gap:22px}
+.flow li{position:relative;padding:8px 18px;border-radius:14px;background:color-mix(in srgb,var(--jelly) 32%,#fff);font-weight:500;text-align:center}
+.flow li+li::before{content:"";position:absolute;left:50%;top:-17px;width:12px;height:12px;margin-left:-6px;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%)}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}#more{padding:0 20px 28px}}
+@media(prefers-reduced-motion:reduce){.card,.card>svg{transition:none}}
 </style></head><body><main>
 <header>
 <p id="say" role="status">poke me or decorate me!</p>
@@ -138,9 +161,9 @@ section>p+p{margin-top:12px}
 <p>I’m studying Data Science &amp; AI and Statistics at Florida International University, and right now I’m on exchange at the University of Georgia. I’ll be graduating in December 2027 (yayy!!). I’m also the Industry Relations Lead for our Women in Computer Science club.</p>
 <p>Thank you so much for visiting my page. Feel free to look around, and come say hi!</p>
 <div class="skills">
-<h3>Languages</h3><p>Python, C++, JavaScript, SQL, Bash/Shell</p>
-<h3>LLMs and ML</h3><p>PyTorch, scikit-learn, Hugging Face Transformers, LoRA, 4-bit quantization, embeddings, OpenAI API</p>
-<h3>Backend and systems</h3><p>FastAPI, REST APIs, Docker, Linux/Unix, Git, data pipelines, distributed systems, fault tolerance</p>
+<h3>Languages</h3><ul class="chips"><li>Python</li><li>C++</li><li>JavaScript</li><li>SQL</li><li>Bash/Shell</li></ul>
+<h3>LLMs and ML</h3><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>Hugging Face Transformers</li><li>LoRA</li><li>4-bit quantization</li><li>Embeddings</li><li>OpenAI API</li></ul>
+<h3>Backend and systems</h3><ul class="chips"><li>FastAPI</li><li>REST APIs</li><li>Docker</li><li>Linux/Unix</li><li>Git</li><li>Data pipelines</li><li>Distributed systems</li><li>Fault tolerance</li></ul>
 </div></section>
 <section id="p-say-hi" aria-label="Say hi" hidden><p>I’m looking for a Summer 2027 internship in software engineering, data science or machine learning.</p>
 <p class="links mail"><a id="mail" href="mailto:truongphanankhanh@gmail.com">truongphanankhanh@gmail.com</a><button id="copy" aria-label="Copy email address">Copy</button></p>
@@ -148,23 +171,35 @@ section>p+p{margin-top:12px}
 <section id="p-hobbies" aria-label="Hobbies" hidden><div class="pics" id="pics"></div></section>
 </main>
 <dialog id="paper" aria-label="Ellie Truong’s resume"><button id="shut">Close</button><div class="sheet"><img id="cv" alt="Resume of Ellie Truong. Its work, projects, education and skills are also listed in this page’s folders."></div></dialog>
+<dialog id="info"><button id="done">Close</button><div class="sheet" id="more"></div></dialog>
 <script>
 { // edit these lists to update the site
 const $=i=>document.getElementById(i);
+// work: [place, role, dates, [bullets], [tech]]
 const work=[
-['NBC Lab, FIU','Research Assistant','2026 to now','Fine-tuning Mistral-7B and Qwen2.5-7B to pull research variables out of scientific papers.',['Trained five model versions with LoRA and 4-bit quantization.','Built an evaluation tool that scores precision and recall for each field, to show where each model fails.','Built a four-stage matching pipeline that located 84% of 30,489 annotations across 1,778 PDFs.','Generated 9,841 training and 1,174 held-out examples, split by paper to prevent data leakage.']],
-['Gershman Lab, Harvard','Machine Learning Engineer Intern','Summer 2026','Built a neural network that classifies behavior in microscopy images, with an F1 score of 0.952.',['Reached 95.1% recall.','Built a Python and PyTorch pipeline for 150+ microscopy datasets, automating image preparation, behavioral scoring and model evaluation.','Traced wrong predictions back to imaging artifacts and inconsistent labels, making evaluation more reliable.']],
-['SOLID Lab, FIU','Machine Learning Researcher','2025 to 2026','Helped make distributed learning 20% more robust to unreliable or malicious devices.',['Contributed to a filtering system that uses reliability scores for each participant.','Simulated device failures and adversarial attacks to find weak spots in the system.','Co-authored research proposing a blockchain-based federated learning framework for secure smart-parking access.']],
-['Florida International University','Learning Assistant, Python II','Spring 2026','Helped 30+ students learn to code in the Python II class.',['Taught Python concepts and helped students work through problems.','Graded student work.']],
-['CTD Team, FIU','Data Science Springtern','April to May 2025','Helped automate hosting for 200+ campus events a year, making the process 30% more efficient.',['Used Python and Power Automate to turn the event process into one automated workflow, from first request to event day.','Worked with an event database that shows the team what is happening each day and what still needs authorization.']],
-['TC Shipping','Machine Learning Intern','Summer 2024','Forecast equipment problems 3–7 days earlier, with 18% fewer false alerts.',['Developed forecasting workflows that helped teams plan maintenance before problems got worse.','Built Python pipelines to analyze 100K+ equipment sensor and maintenance records.']]];
+['NBC Lab, FIU','Research Assistant','Jun 2026 – Present',['Fine-tuned Mistral-7B and Qwen2.5-7B with LoRA and 4-bit quantization to pull research variables out of scientific papers, through five model versions.','Built a four-stage matching pipeline that located 84% of 30,489 annotations across 1,778 PDFs, creating 9,841 training and 1,174 held-out examples.','Built an evaluation tool that scores precision and recall for each field, to show where each model fails.'],['Python','PyTorch','Hugging Face','LoRA','Mistral-7B','Qwen2.5-7B','OpenAI API','Pandas']],
+['Gershman Lab, Harvard','Machine Learning Engineer Intern','May 2026 – Aug 2026',['Developed a neural network that detects cell contractions in microscopy recordings, with an F1 score of 0.952 and 95.1% recall.','Built a pipeline for 150+ microscopy datasets that automates image preparation, noise filtering, behavioral scoring and model evaluation.','Traced wrong predictions back to imaging artifacts and inconsistent labels, making evaluation more reliable.'],['Python','PyTorch','CNN','HDF5','NumPy','Slurm']],
+['SOLID Lab, FIU','Machine Learning Researcher','Nov 2025 – Jun 2026',['Contributed to a filtering system that uses reliability scores to make distributed learning 20% more robust to unreliable or malicious devices.','Simulated device failures and adversarial attacks, and compared four consensus protocols on scalability, fault tolerance and communication.','Co-authored research on a blockchain-based federated learning framework for secure smart-parking access.'],['Federated Learning','Blockchain','PBFT','Raft','PoS','PoW']],
+['Florida International University','Learning Assistant, Python II','Jan 2026 – May 2026',['Helped 30+ students learn to code, from debugging to data structures.','Taught Python concepts and graded student work.'],['Python','Data Structures','OOP']],
+['CTD Team, FIU','Data Science Springtern','Apr 2025 – May 2025',['Helped automate hosting for 200+ campus events a year, making the process 30% more efficient.','Worked with an event database that shows the team what is happening each day and what still needs authorization.'],['Python','Power Automate']],
+['TC Shipping','Machine Learning Intern','May 2024 – Aug 2024',['Built pipelines to analyze 100K+ equipment sensor and maintenance records, reducing false alerts by 18%.','Developed forecasts that spotted equipment problems 3–7 days earlier, so teams could plan maintenance in time.'],['Python','ARIMA','Prophet','SQL','Power BI']]];
+// projects: the card shows name, kind, text and tech. "How it works" opens the rest.
 const projects=[
-['Bubble Star','https://github.com/ankhanhcute/bubble-star-usb-pet','Embedded software','A USB pixel pet that reacts when you add or remove files.'],
-['ABCD Publications Mining','https://github.com/ankhanhcute/abcd-pubs-mining','Data science','Search 90,153 scientific variables by meaning, not just keywords.'],
-['Prenergyze','https://github.com/Bomoga/Prenergyze','ML and backend','A team app that forecasts electricity demand 72 hours ahead. I built the FastAPI backend.'],
-['Stentor CNN','https://github.com/ankhanhcute/stentor-cnn','Machine learning','Detects when Stentor, a single-celled organism, contracts in microscopy recordings, replacing manual annotation.']];
-$('p-work').innerHTML=work.map(w=>`<div class="item"><div><h3>${w[0]}</h3><span>${w[2]}</span></div><span>${w[1]}</span><p>${w[3]}</p><ul>${w[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-$('p-projects').innerHTML=projects.map(p=>`<div class="item"><div><h3><a href="${p[1]}">${p[0]}</a></h3><span>${p[2]}</span></div><p>${p[3]}</p></div>`).join('');
+{name:'Bubble Star',icon:'star',kind:'Embedded software',url:'https://github.com/ankhanhcute/bubble-star-usb-pet',text:'A tiny USB pet that eats when you add files and gets sad when you remove them.',tech:['MicroPython','Python','Raspberry Pi Pico','SPI','pySerial','Womp'],
+problem:'USB drives are a little boring. You plug one in, move some files, and nothing happens.',solution:'Bubble Star lives next to your drive and reacts to it. A small program on the Mac watches the files and tells the pet how to feel.',
+points:['Reacts to files being added or removed, live over USB','Hungry, idle, eating, sad and chonky moods on a 128×128 screen','Custom pixel animations and an aquarium-inspired case with a removable back'],flow:['File added or removed','Python watcher on the Mac','USB serial','MicroPython on the Pico','Happy or sad pet'],
+credit:'Adapted from <a href="https://github.com/motino101/tamagotchi_hard_drive">tamagotchi_hard_drive</a> by motino101, with my own hardware, art and case.'},
+{name:'ABCD Publications Mining',icon:'search',kind:'Data science and LLMs',url:'https://github.com/ankhanhcute/abcd-pubs-mining',text:'Search 90,153 scientific variables by meaning, not just keywords.',tech:['Python','OpenAI API','Embeddings','PyTorch','Hugging Face','LoRA','Pandas'],
+problem:'Papers name the same idea in different ways, like “BMI” and “body mass index”, so a keyword search misses a lot.',solution:'Every variable in the ABCD study dictionary becomes an embedding, so a phrase from a paper can find the variables closest to it in meaning.',
+points:['Embedded 90,153 research variables after filtering out administrative ones','Saves checkpoints, so an interrupted run picks up where it stopped','Fine-tunes language models to pull variables out of paper text'],flow:['ABCD data dictionary','Clean and filter','OpenAI embeddings','Similarity search','Matching variables']},
+{name:'Prenergyze',icon:'bolt',kind:'ML and backend, team of six',url:'https://github.com/Bomoga/Prenergyze',text:'A web app that forecasts electricity demand 72 hours ahead.',tech:['Python','FastAPI','PyTorch','XGBoost','LightGBM','scikit-learn','React'],
+problem:'Energy teams need to know how much power people will use before it happens, and the weather changes that a lot.',solution:'The app learns from weather and energy data, compares seven models, and shows the forecast in a simple web page.',
+points:['I built the FastAPI backend that serves the 72-hour forecasts','I wrote the scripts that collect NASA POWER and Open-Meteo weather data','I built the baseline models that the bigger ones are compared to'],flow:['Weather and energy data','Feature engineering','Seven ML models','FastAPI backend','React web app']},
+{name:'Stentor CNN',icon:'cell',kind:'Computer vision',url:'https://github.com/ankhanhcute/stentor-cnn',text:'Detects when Stentor, a single-celled organism, contracts in microscopy recordings.',tech:['Python','PyTorch','CNN','HDF5','NumPy','Slurm'],
+problem:'Scientists had to watch recordings and mark every contraction by hand.',solution:'A neural network compares the frames before and after each stimulus, and says whether the cell contracted.',
+points:['F1 score of 0.952 with 95.1% recall','Says “uncertain” when it isn’t confident, so a person can check','Filters out image noise before training, and is tested with 5-fold cross-validation'],flow:['Microscopy recording','Noise filtering','Before and after frames','CNN and temporal layer','Contracted, not contracted or uncertain']}];
+const chips=t=>`<ul class="chips" aria-label="Tech stack">${t.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('p-work').innerHTML=work.map(w=>`<div class="item"><div><h3>${w[0]}</h3><span>${w[2]}</span></div><span>${w[1]}</span><ul>${w[3].map(x=>`<li>${x}</li>`).join('')}</ul>${chips(w[4])}</div>`).join('');
 
 const flavors={soda:'#9ccdff',lemon:'#ffe58a',melon:'#a5e6c3',grape:'#cbb5ff',cherry:'#ffb0c6'};
 const outfits=[['nothing','folded','happy'],['bow','folded','happy'],['headphones','folded','sleepy'],['glasses','floppy','focused'],['cap','floppy','happy']];
@@ -196,6 +231,15 @@ const face=(x,y)=>`<g fill="#2a2150"><circle cx="${x-5}" cy="${y}" r="1.600"/><c
 const glyph={E:'M29 16H19v16h10M19 24h8',L:'M19 16v16h10',I:'M24 16v16M20 16h8M20 32h8'};
 const bead=(l,c)=>`<rect x="7" y="8" width="34" height="34" rx="9" fill="#2a2150" opacity=".16"/><rect x="7" y="6" width="34" height="34" rx="9" fill="${c}"/><rect x="11" y="10" width="26" height="26" rx="6" fill="#fffdf8"/><path d="${glyph[l]}" transform="translate(0 -1)" fill="none" stroke="#5a4f8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
 const petals=(c,n,r)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283-1.571;return `<circle cx="${(24+10*Math.cos(a)).toFixed(1)}" cy="${(24+10*Math.sin(a)).toFixed(1)}" r="${r}" fill="${c}"/>`}).join('');
+const icons={star:cut('M24 5l5.500 12 13 1.500-9.500 9 2.500 13L24 34l-11.500 6.500 2.500-13-9.500-9 13-1.500Z','#ffe07d')+face(24,23),
+search:'<path d="M31 31l9 9" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M31 31l9 9" stroke="#cbb5ff" stroke-width="6" stroke-linecap="round"/>'+cut('M21 7a14 14 0 1 0 .1 0Z','#dcd0ff')+face(21,20),
+bolt:cut('M28 5L10 27h11l-3 16 20-23H26Z','#ffd3a8')+face(24,23),
+cell:cut('M8 10q16 7 32 0-2 12-10 17-3 8-6 15-3-7-6-15Q10 22 8 10Z','#a5e6c3')+face(24,20)};
+$('p-projects').innerHTML=`<div class="cards">${projects.map((p,i)=>`<article class="card"><svg viewBox="0 0 48 48" aria-hidden="true">${icons[p.icon]}</svg><h3>${p.name}</h3><span class="soft">${p.kind}</span><p>${p.text}</p>${chips(p.tech)}<div class="row"><button data-more="${i}" aria-haspopup="dialog" aria-label="How ${p.name} works">How it works</button><a href="${p.url}" aria-label="${p.name} on GitHub">GitHub</a></div></article>`).join('')}</div>`;
+$('p-projects').addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const p=projects[b.dataset.more];
+$('more').innerHTML=`<svg class="pic" viewBox="0 0 48 48" aria-hidden="true">${icons[p.icon]}</svg><h2>${p.name}</h2><h3>The problem</h3><p>${p.problem}</p><h3>What it does</h3><p>${p.solution}</p><h3>The fun parts</h3><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul><h3>How it flows</h3><ol class="flow">${p.flow.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Tech stack</h3>${chips(p.tech)}${p.credit?`<p class="soft">${p.credit}</p>`:''}<p><a href="${p.url}">See the code on GitHub</a></p>`;
+$('info').setAttribute('aria-label','How '+p.name+' works');$('info').showModal();$('more').scrollTop=0});
+$('done').onclick=()=>$('info').close();$('info').onclick=e=>{if(e.target==$('info'))$('info').close()};
 const charms=[ // name, drawing, x and y when scattered, tilt
 ['Heart bead',cut('M24 41C9 31 5 24 5 16.500 5 7 18 4 24 13 30 4 43 7 43 16.500 43 24 39 31 24 41Z','#ffa9c3')+shine(14,15),-.29,60,-12],
 ['Star bead',cut('M24 5l5.500 12 13 1.500-9.500 9 2.500 13L24 34l-11.500 6.500 2.500-13-9.500-9 13-1.500Z','#ffe07d')+face(24,23),.3,50,10],
@@ -285,7 +329,7 @@ $('say').textContent=hello;setTimeout(()=>{if($('say').textContent==hello)say(hi
 
 // Nodi naps when nobody is around
 let napAt=0,zz=0;
-const sleep=()=>{if(held||$('paper').open||document.hidden)return stir();look.mood='sleepy';n.redraw();
+const sleep=()=>{if(held||document.querySelector('dialog[open]')||document.hidden)return stir();look.mood='sleepy';n.redraw();
 const z=()=>{if(calm.matches)return;const d=document.createElement('div');d.className='zzz';d.textContent='z';d.setAttribute('aria-hidden','true');document.querySelector('.home').append(d);
 d.animate([{transform:'scale(.6)',opacity:0},{opacity:1,offset:.3},{transform:'translate(34px,-46px) scale(1.4) rotate(14deg)',opacity:0}],{duration:2200,easing:'ease-out'}).onfinish=()=>d.remove()};z();zz=setInterval(z,1100)};
 const stir=()=>{clearTimeout(napAt);napAt=setTimeout(sleep,20000);if(zz||look.mood!=outfits[fit][2]){clearInterval(zz);zz=0;look.mood=outfits[fit][2];n.redraw();document.querySelectorAll('.zzz').forEach(z=>z.remove());say('oh! I’m awake!')}};
