@@ -25,6 +25,13 @@ section{margin-top:40px}
 .folders .front{transform-origin:50px 80px;transition:transform .15s}
 .folders button:hover .front{transform:scaleY(.94)}.folders [aria-expanded=true] .front{transform:scaleY(.8)}
 @media(max-width:480px){.folders{gap:4px}.folders button{font-size:14px}}
+/* tiny surprises: things peek out of folders, letters hop, Nodi naps */
+.folders svg{overflow:visible}.folders .peek{transform:translateY(4px);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.folders button:hover .peek,.folders button:focus-visible .peek,.folders [aria-expanded=true] .peek{transform:translateY(-28px)}
+h1 span{display:inline-block;white-space:pre;cursor:default}
+.zzz{position:absolute;left:62%;top:14%;font:600 20px "Fredoka",sans-serif;color:var(--deep);pointer-events:none}
+.fall{position:fixed;top:-60px;width:40px;height:40px;pointer-events:none;z-index:30}.fall svg{width:100%;height:100%}
+.links.mail{align-items:center;gap:0 16px}#copy{min-height:44px;color:var(--soft);font:500 15px "Fredoka","Nunito",sans-serif}#copy:hover{color:var(--ink)}
 /* hobby picture spots */
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
 .pics figure{margin:0}.pics figure:first-child{grid-column:1/-1}
@@ -136,7 +143,7 @@ section>p+p{margin-top:12px}
 <h3>Backend and systems</h3><p>FastAPI, REST APIs, Docker, Linux/Unix, Git, data pipelines, distributed systems, fault tolerance</p>
 </div></section>
 <section id="p-say-hi" aria-label="Say hi" hidden><p>I’m looking for a Summer 2027 internship in software engineering, data science or machine learning.</p>
-<p><a href="mailto:truongphanankhanh@gmail.com">truongphanankhanh@gmail.com</a></p>
+<p class="links mail"><a id="mail" href="mailto:truongphanankhanh@gmail.com">truongphanankhanh@gmail.com</a><button id="copy" aria-label="Copy email address">Copy</button></p>
 <p class="links"><a href="https://github.com/ankhanhcute">GitHub</a><a href="http://www.linkedin.com/in/khanhtruong2610">LinkedIn</a></p></section>
 <section id="p-hobbies" aria-label="Hobbies" hidden><div class="pics" id="pics"></div></section>
 </main>
@@ -164,8 +171,11 @@ const outfits=[['nothing','folded','happy'],['bow','folded','happy'],['headphone
 const look={flavor:'soda'},n=window.nodi={look,flavors,redraw(){},poke(){}};let fit=0;
 try{const s=JSON.parse(localStorage.getItem('nodi')||'{}');if(flavors[s.flavor])look.flavor=s.flavor;fit=Math.max(0,outfits.findIndex(o=>o[0]==s.wearing))}catch(e){}
 $('play').innerHTML=Object.keys(flavors).map(f=>`<button class="dot" data-f="${f}" style="--f:${flavors[f]}" aria-label="${f[0].toUpperCase()+f.slice(1)} flavor"></button>`).join('')+'<button class="txt" id="dress">Dress up</button><button class="txt" id="peel" hidden>Peel off</button>';
+// the browser tab gets a tiny Nodi in the chosen flavor
+const icon=document.head.appendChild(Object.assign(document.createElement('link'),{rel:'icon'}));
+const tabIcon=()=>{const p=document.querySelector('#stage path').getAttribute('d');icon.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><path d="${p}" fill="${flavors[look.flavor]}" stroke="#2a2150" stroke-opacity=".25" stroke-width="6"/><g fill="#2a2150"><circle cx="90" cy="142" r="14"/><circle cx="150" cy="142" r="14"/></g></svg>`)};
 const show=()=>{[look.wearing,look.ears,look.mood]=outfits[fit];document.documentElement.style.setProperty('--jelly',flavors[look.flavor]);
-document.querySelectorAll('.dot').forEach(d=>d.setAttribute('aria-pressed',d.dataset.f==look.flavor));try{localStorage.setItem('nodi',JSON.stringify(look))}catch(e){}n.redraw()};
+document.querySelectorAll('.dot').forEach(d=>d.setAttribute('aria-pressed',d.dataset.f==look.flavor));try{localStorage.setItem('nodi',JSON.stringify(look))}catch(e){}n.redraw();tabIcon()};
 $('play').onclick=e=>{const b=e.target.closest('button');if(!b||b.id=='peel')return;if(b.id=='dress')fit=(fit+1)%outfits.length;else look.flavor=b.dataset.f;show();n.poke();say(b.id=='dress'?'how do I look?':look.flavor+' flavor!')};
 // Nodi talks, and hearts pop out of whatever you tap
 const say=t=>{$('say').textContent=t;if(!calm.matches)$('say').animate([{transform:'scale(.8)'},{transform:'scale(1.06)'},{transform:'none'}],260)};
@@ -174,7 +184,7 @@ const hearts=(x,y)=>{if(!calm.matches)for(let i=0;i<6;i++){const d=document.crea
 d.style.left=x+scrollX-9+'px';d.style.top=y+scrollY-9+'px';document.body.append(d);
 d.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${(i-2.5)*20}px,${-50-Math.random()*50}px) rotate(${(i-2.5)*12}deg)`,opacity:0}],{duration:800+Math.random()*400,easing:'ease-out'}).onfinish=()=>d.remove()}};
 const pokes=['boing!','that tickles!','hehe','forward pass complete!','again, again!'];let pk=0;
-const tapped=()=>{const b=$('stage').getBoundingClientRect();say(pokes[pk++%pokes.length]);hearts(b.left+b.width/2,b.top+70)};
+const tapped=()=>{const b=$('stage').getBoundingClientRect();if(++pk%10==0)return party();say(pokes[(pk-1)%pokes.length]);hearts(b.left+b.width/2,b.top+70)};
 $('stage').addEventListener('tap',tapped); // sent by nodi.js for a tap, not a drag
 $('stage').onclick=e=>{if(!e.detail){n.poke();tapped()}else if(!$('stage').classList.contains('ready'))tapped()};
 document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('.scene,.spot'))hearts(e.clientX,e.clientY)});
@@ -255,10 +265,40 @@ let asked=false;const loadPics=()=>{if(!asked){asked=true;hobbies.forEach(h=>mor
 
 // folders: one open at a time, and #work, #projects... open directly from a link
 const names=['Work','Projects','About','Say hi','Hobbies'],slug=t=>t.toLowerCase().replace(' ','-');
-$('folders').innerHTML=names.map(t=>`<button data-p="${slug(t)}" aria-controls="p-${slug(t)}" aria-expanded="false"><svg viewBox="0 0 100 84" aria-hidden="true"><path class="back" d="M6 16q0-6 6-6h24l9 9h43q6 0 6 6v49q0 6-6 6H12q-6 0-6-6Z"/><rect class="front" x="6" y="28" width="88" height="52" rx="6"/></svg>${t}</button>`).join('');
+const peeks={work:cut('M10 9h28v21h5v6H5v-6h5Z','#cbb5ff')+'<rect x="14" y="13" width="20" height="13" rx="2" fill="#fff"/><path d="M17 17h9M17 21h13" stroke="#cbb5ff" stroke-width="2" stroke-linecap="round"/>',projects:charms[1][1],about:charms[0][1],'say-hi':cut('M6 11h36v26H6Z','#ffe07d')+'<path d="M8 13l16 13 16-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',hobbies:charms[10][1]};
+$('folders').innerHTML=names.map(t=>`<button data-p="${slug(t)}" aria-controls="p-${slug(t)}" aria-expanded="false"><svg viewBox="0 0 100 84" aria-hidden="true"><path class="back" d="M6 16q0-6 6-6h24l9 9h43q6 0 6 6v49q0 6-6 6H12q-6 0-6-6Z"/><g class="peek"><svg x="32" y="34" width="36" height="36" viewBox="0 0 48 48">${peeks[slug(t)]}</svg></g><rect class="front" x="6" y="28" width="88" height="52" rx="6"/></svg>${t}</button>`).join('');
 const open=p=>document.querySelectorAll('#folders button').forEach(b=>{const on=b.dataset.p==p;b.setAttribute('aria-expanded',on);$('p-'+b.dataset.p).hidden=!on;if(on&&p=='hobbies')loadPics()});
 $('folders').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-expanded')=='true',p=on?'':b.dataset.p;open(p);try{history.replaceState(null,'','#'+p)}catch(x){}n.poke();if(p)say({work:'Ellie works hard!',projects:'Ellie made these!',about:'meet Ellie!','say-hi':'don’t be shy!',hobbies:'capybara time!'}[p]);if(p)$('p-'+p).scrollIntoView({block:'nearest'})};
 const route=()=>open(location.hash.slice(1));addEventListener('hashchange',route);route();
+
+// ---------- tiny surprises ----------
+// the letters of the name hop when you touch them, and do a wave when you click
+const title=document.querySelector('h1'),name=title.textContent;
+title.setAttribute('aria-label',name);title.innerHTML=[...name].map(c=>`<span aria-hidden="true">${c}</span>`).join('');
+const hop=(el,delay=0)=>{if(!calm.matches)el.animate([{transform:'none'},{transform:'translateY(-12px) rotate(-6deg)'},{transform:'translateY(2px) scale(1.06,.94)'},{transform:'none'}],{duration:480,delay,easing:'ease-out'})};
+title.addEventListener('pointerover',e=>{if(e.target!=title)hop(e.target)});
+title.onclick=()=>[...title.children].forEach((c,i)=>hop(c,i*45));
+
+// a hello that knows what time it is, then back to the hint
+const hour=new Date().getHours(),hint=$('say').textContent,hello=hour<5?'up late too?':hour<12?'good morning!':hour<18?'good afternoon!':'good evening!';
+$('say').textContent=hello;setTimeout(()=>{if($('say').textContent==hello)say(hint)},3000);
+
+// Nodi naps when nobody is around
+let napAt=0,zz=0;
+const sleep=()=>{if(held||$('paper').open||document.hidden)return stir();look.mood='sleepy';n.redraw();
+const z=()=>{if(calm.matches)return;const d=document.createElement('div');d.className='zzz';d.textContent='z';d.setAttribute('aria-hidden','true');document.querySelector('.home').append(d);
+d.animate([{transform:'scale(.6)',opacity:0},{opacity:1,offset:.3},{transform:'translate(34px,-46px) scale(1.4) rotate(14deg)',opacity:0}],{duration:2200,easing:'ease-out'}).onfinish=()=>d.remove()};z();zz=setInterval(z,1100)};
+const stir=()=>{clearTimeout(napAt);napAt=setTimeout(sleep,20000);if(zz||look.mood!=outfits[fit][2]){clearInterval(zz);zz=0;look.mood=outfits[fit][2];n.redraw();document.querySelectorAll('.zzz').forEach(z=>z.remove());say('oh! I’m awake!')}};
+for(const t of ['pointermove','pointerdown','keydown','scroll'])addEventListener(t,stir,{passive:true,capture:true});stir();
+
+// secret: poke Nodi ten times, or type "ellie"
+const party=()=>{say('secret party!!');if(calm.matches)return;for(let i=0;i<26;i++){const d=document.createElement('div');d.className='fall';d.innerHTML=art(i%11);d.style.left=Math.random()*94+'vw';document.body.append(d);
+const turn=(Math.random()-.5)*360;d.animate([{transform:'none'},{transform:`translateY(${innerHeight+120}px) rotate(${turn}deg)`}],{duration:1900+Math.random()*1400,delay:Math.random()*900,easing:'ease-in',fill:'backwards'}).onfinish=()=>d.remove()}};
+let typed='';addEventListener('keydown',e=>{if(e.key.length!=1)return;typed=(typed+e.key.toLowerCase()).slice(-5);if(typed=='ellie'){typed='';n.poke();party()}});
+
+// copy the email, and a little note in the tab when you leave
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('mail').textContent);say('copied! talk soon!');$('copy').textContent='Copied!'}catch(e){getSelection().selectAllChildren($('mail'));$('copy').textContent='Selected'}setTimeout(()=>$('copy').textContent='Copy',1800)};
+const tab=document.title;document.addEventListener('visibilitychange',()=>document.title=document.hidden?'Ellie Truong ♡ come back!':tab);
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
